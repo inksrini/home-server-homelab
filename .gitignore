@@ -1,0 +1,25 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*authkey*
+*secret*
+*password*
+
+# Runtime application data
+config/jellyfin/config/
+config/jellyfin/cache/
+config/uptime-kuma/data/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local-only exports
+router-backup*
+switch-config*
+smart-report-private*

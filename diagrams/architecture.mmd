@@ -1,0 +1,23 @@
+flowchart TB
+    PHONE[Mobile phone]
+    NET[Remote network / Internet]
+    JIO[Jio gateway]
+    SW[D-Link managed switch]
+    H61[H61 server]
+    PC[Ryzen Windows PC]
+    PHONE <-->|Tailscale| NET
+    NET <-->|Home connection| JIO
+    JIO <--> SW
+    SW <--> H61
+    SW <--> PC
+    H61 --> OMV[OpenMediaVault + SMB]
+    H61 --> JELLY[Jellyfin]
+    H61 --> KUMA[Uptime Kuma]
+    PC --> SUN[Sunshine]
+    PC --> RUST[RustDesk]
+    PHONE --> MOON[Moonlight]
+    PHONE --> JCLIENT[Jellyfin client]
+    PHONE --> RCLIENT[RustDesk client]
+    MOON <-->|Game streaming| SUN
+    JCLIENT <-->|Media streaming| JELLY
+    RCLIENT <-->|Remote desktop| RUST

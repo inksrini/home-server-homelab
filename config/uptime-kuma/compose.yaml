@@ -1,0 +1,10 @@
+# Template only. Keep the dashboard private to the LAN/Tailscale network.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3001:3001"
+    restart: unless-stopped

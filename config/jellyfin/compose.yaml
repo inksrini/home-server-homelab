@@ -1,0 +1,17 @@
+# Template only. Adjust the host paths and UID/GID for your OMV setup.
+# Keep this service private; access it through the LAN or Tailscale.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "\${PUID:-1000}:\${PGID:-100}"
+    network_mode: bridge
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /srv/dev-disk-by-uuid-REPLACE/Media:/media:ro
+    restart: unless-stopped
+    # Hardware acceleration is intentionally omitted until the host GPU,
+    # driver, codec support and device mapping are verified.
