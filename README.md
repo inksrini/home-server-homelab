@@ -86,8 +86,4 @@ The H61 machine will handle storage and services. My Ryzen PC will handle games 
 
 This is a work in progress. Most of the services above are planned, not deployed yet. I'll update the repository as I build and test each part.
 
-I'm also keeping the detailed setup notes in the [docs folder](docs/).
 
-## License
-
-MIT
